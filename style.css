@@ -1,0 +1,323 @@
+:root {
+    color-scheme: dark;
+    --fundo: #11100d;
+    --painel: #1c1a15;
+    --painel-claro: #26231b;
+    --amarelo: #f4c430;
+    --texto: #f5f1e6;
+    --texto-fraco: #aaa598;
+    --verde: #52d273;
+    --vermelho: #ff6b6b;
+    --borda: #39342a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard {
+    width: min(1120px, calc(100% - 32px));
+    min-height: 100vh;
+    margin: auto;
+}
+
+header {
+    padding: 28px 0 18px;
+}
+
+header h1 {
+    margin: 0 0 7px;
+    color: var(--amarelo);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+header p,
+footer p,
+.controle > p {
+    margin: 0;
+    color: var(--texto-fraco);
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.menu a {
+    padding: 11px 15px;
+    border-bottom: 3px solid transparent;
+    color: var(--texto-fraco);
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    border-color: var(--amarelo);
+    color: var(--amarelo);
+}
+
+.aviso-modo {
+    padding: 11px 14px;
+    border: 1px solid #735e19;
+    border-radius: 8px;
+    background: #302812;
+    color: #ffe68f;
+}
+
+.acoes-dashboard {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.card,
+.controle {
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: var(--painel);
+}
+
+.card h2,
+.controle h2 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+}
+
+.valor,
+.status {
+    margin: 0;
+    color: var(--amarelo);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.valor-menor {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.sucesso {
+    color: var(--verde) !important;
+}
+
+.erro {
+    color: var(--vermelho) !important;
+}
+
+.controle {
+    margin-top: 14px;
+}
+
+.controle-campos {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+label {
+    display: block;
+    color: var(--texto-fraco);
+    font-size: 0.9rem;
+}
+
+input {
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px;
+    border: 1px solid var(--borda);
+    border-radius: 7px;
+    background: #12110e;
+    color: var(--texto);
+}
+
+input:focus {
+    border-color: transparent;
+    outline: 2px solid #c99d11;
+}
+
+.controle-campos label {
+    flex: 1;
+}
+
+.controle-campos input {
+    width: 140px;
+}
+
+button {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--amarelo);
+    color: #171306;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #ffd95a;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button.secundario {
+    border: 1px solid var(--borda);
+    background: var(--painel-claro);
+    color: var(--texto);
+}
+
+.mensagem {
+    min-height: 1.2em;
+    margin: 13px 0 0;
+    color: var(--texto-fraco);
+}
+
+.grade-agendamentos {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    gap: 14px;
+}
+
+form label:not(.checkbox) {
+    margin-top: 13px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 16px 0;
+}
+
+.checkbox input {
+    width: auto;
+    margin: 0;
+    accent-color: var(--amarelo);
+}
+
+.acoes-formulario,
+.acoes-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cabecalho-lista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.contador {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--amarelo);
+    color: #171306;
+    font-weight: 700;
+}
+
+.item-agendamento {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--borda);
+}
+
+.item-agendamento:first-child {
+    border-top: 0;
+}
+
+.item-agendamento h3 {
+    margin: 0 0 7px;
+    font-size: 1rem;
+}
+
+.item-agendamento p {
+    margin: 0;
+    color: var(--texto-fraco);
+}
+
+.item-agendamento.desativado {
+    opacity: 0.6;
+}
+
+.acoes-item {
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.acoes-item button {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+}
+
+.acoes-item .excluir {
+    background: #572626;
+    color: #ffdada;
+}
+
+footer {
+    padding: 28px 0;
+    text-align: center;
+}
+
+/* Ajustes para tablets. */
+@media (max-width: 760px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grade-agendamentos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajustes para celulares. */
+@media (max-width: 520px) {
+    .dashboard {
+        width: calc(100% - 20px);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .controle-campos {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .controle-campos input,
+    .controle-campos button {
+        width: 100%;
+    }
+
+    .item-agendamento {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-item {
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Alimentador Automático</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main class="dashboard">
+            <header>
+                <h1>🐾 Alimentador Automático</h1>
+                <p>Dashboard de monitoramento — Projeto A3</p>
+            </header>
+
+            <nav class="menu" aria-label="Navegação principal">
+                <a href="index.html" class="ativo" aria-current="page">
+                    Dashboard
+                </a>
+                <a href="agendamentos.html">Agendamentos</a>
+            </nav>
+
+            <!-- Este aviso fica visível somente durante os testes simulados. -->
+            <p id="avisoModo" class="aviso-modo" hidden></p>
+
+            <div class="acoes-dashboard">
+                <button
+                    id="botaoAtualizarStatus"
+                    type="button"
+                    class="secundario"
+                >
+                    Atualizar status
+                </button>
+            </div>
+
+            <section class="cards" aria-label="Estado do alimentador">
+                <article class="card">
+                    <h2>Conexão com o ESP32</h2>
+                    <p id="conexao" class="status">Consultando...</p>
+                </article>
+                <article class="card">
+                    <h2>Estado do alimentador</h2>
+                    <p id="estado" class="valor">--</p>
+                </article>
+                <article class="card">
+                    <h2>Horário do ESP32</h2>
+                    <p id="horaAtual" class="valor">--:--:--</p>
+                </article>
+                <article class="card">
+                    <h2>Próxima alimentação</h2>
+                    <p id="proximaAlimentacao" class="valor valor-menor">
+                        Nenhuma
+                    </p>
+                </article>
+                <article class="card">
+                    <h2>Última alimentação</h2>
+                    <p id="ultimaAlimentacao" class="valor valor-menor">
+                        Nenhuma
+                    </p>
+                </article>
+                <article class="card">
+                    <h2>Sincronização NTP</h2>
+                    <p id="ntp" class="status">--</p>
+                </article>
+            </section>
+
+            <section class="controle">
+                <h2>Controle manual</h2>
+                <p id="textoLimiteRacao"></p>
+                <div class="controle-campos">
+                    <label for="quantidadeManual">
+                        Quantidade de ração (g)
+                    </label>
+                    <input
+                        type="number"
+                        id="quantidadeManual"
+                        step="1"
+                        value="30"
+                    >
+                    <button id="botaoLiberar" type="button">
+                        Liberar ração
+                    </button>
+                </div>
+                <p
+                    id="mensagem"
+                    class="mensagem"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+            </section>
+
+            <footer>
+                <p>Projeto A3 — Sistemas Automatizados</p>
+            </footer>
+        </main>
+
+        <!-- config.js deve ser carregado antes dos scripts das páginas. -->
+        <script src="config.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
